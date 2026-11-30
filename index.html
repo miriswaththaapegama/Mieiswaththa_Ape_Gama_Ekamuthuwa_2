@@ -4,6 +4,12 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>මිරිස්වත්ත අපේ ගම එකමුතුව</title>
+<link rel="icon" type="image/x-icon" href="./favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+<meta name="theme-color" content="#072a4d">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;500;600;700;800&family=Noto+Serif+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -683,9 +689,9 @@ footer a:hover{text-decoration:underline;}
     <div class="portal-box">
       <div class="portal-box-title">🔍 ගෙවීම් සොයා ගැනීම</div>
       <div class="portal-box-sub">ඔබගේ සාමාජික අංකය ඇතුලත් කර ගෙවීම් තත්ත්වය බලන්න</div>
-      <div class="portal-label">සාමාජික අංකය (1 - 176)</div>
+      <div class="portal-label">සාමාජික අංකය (1 - 179)</div>
       <div class="portal-input-wrap">
-        <input id="memberSearchId" type="number" placeholder="උදා: 1, 18, 50 …" min="1" max="176">
+        <input id="memberSearchId" type="number" placeholder="උදා: 1, 18, 50 …" min="1" max="179">
         <button class="btn btn-navy" onclick="searchMember()">🔍 සොයන්න</button>
         <button class="btn btn-ghost btn-sm" onclick="resetSearch()">✕</button>
       </div>
@@ -1392,8 +1398,9 @@ function closeInfoModal() {
 // MEMBERS DATA
 const months = ['අගෝස්තු','සැප්තැම්බර්','ඔක්තෝබර්','නොවැම්බර්','දෙසැම්බර්','ජනවාරි','පෙබරවාරි','මාර්තු','අප්‍රේල්','මැයි','ජූනි','ජූලි'];
 
+const MAX_MEMBERS = 179;
 const members = [];
-for (let i = 1; i <= 176; i++) {
+for (let i = 1; i <= MAX_MEMBERS; i++) {
   members.push({ id: i, name: 'සාමාජිකයා #' + i });
 }
 
@@ -1934,6 +1941,171 @@ const paymentRecords = {
   }
 };
 
+// හිඟ කාලපරිච්ඡේදය (... සිට) දත්ත: memberId -> startMonthIndex (0 = අගෝස්තු ... 11 = ජූලි)
+const arrearsFromMonth = {
+  // 2023 අගෝස්තු සිට 2024 ජූලි
+  '2023': {
+    18: 1,   // 2023 සැප්තැම්බර් සිට
+    28: 1,   // 2023 සැප්තැම්බර් සිට
+    51: 7,   // 2024 මාර්තු සිට
+    55: 1,   // 2023 සැප්තැම්බර් සිට
+    71: 7,   // 2024 මාර්තු සිට
+    98: 11,  // 2024 ජූලි සිට
+    108: 6,  // 2024 පෙබරවාරි සිට
+    109: 9,  // 2024 මැයි සිට
+    124: 11, // 2024 ජූලි සිට
+    125: 11  // 2024 ජූලි සිට
+  },
+
+  // 2024 අගෝස්තු සිට 2025 ජූලි
+  '2024': {
+    12: 0,  // 2024 අගෝස්තු සිට
+    38: 0,  // 2024 අගෝස්තු සිට
+    58: 5,  // 2025 ජනවාරි සිට
+    59: 5,  // 2025 ජනවාරි සිට
+    61: 5,  // 2025 ජනවාරි සිට
+    64: 0,  // 2024 අගෝස්තු සිට
+    69: 5,  // 2025 ජනවාරි සිට
+    72: 5,  // 2025 ජනවාරි සිට
+    73: 5,  // 2025 ජනවාරි සිට
+    74: 5,  // 2025 ජනවාරි සිට
+    79: 5,  // 2025 ජනවාරි සිට
+    89: 5,  // 2025 ජනවාරි සිට
+    90: 5,  // 2025 ජනවාරි සිට
+    94: 5,  // 2025 ජනවාරි සිට
+    102: 5, // 2025 ජනවාරි සිට
+    104: 5, // 2025 ජනවාරි සිට
+    106: 5, // 2025 ජනවාරි සිට
+    107: 5, // 2025 ජනවාරි සිට
+    110: 5, // 2025 ජනවාරි සිට
+    113: 5, // 2025 ජනවාරි සිට
+    114: 5, // 2025 ජනවාරි සිට
+    116: 5, // 2025 ජනවාරි සිට
+    128: 10,// 2025 ජූනි සිට
+    130: 10,// 2025 ජූනි සිට
+    132: 11,// 2025 ජූලි සිට
+    135: 11,// 2025 ජූලි සිට
+    136: 11,// 2025 ජූලි සිට
+    141: 6, // 2025 පෙබරවාරි සිට
+    142: 9, // 2025 මැයි සිට
+    143: 4, // 2024 දෙසැම්බර් සිට
+    154: 9  // 2025 මැයි සිට
+  },
+
+  // 2025 අගෝස්තු සිට 2026 ජූලි
+  '2025': {
+    5: 5,   // 2026 ජනවාරි සිට
+    14: 6,  // 2026 පෙබරවාරි සිට
+    16: 0,  // 2025 අගෝස්තු සිට
+    21: 0,  // 2025 අගෝස්තු සිට
+    25: 2,  // 2025 ඔක්තෝබර් සිට
+    30: 1,  // 2025 සැප්තැම්බර් සිට
+    31: 0,  // 2025 අගෝස්තු සිට
+    32: 0,  // 2025 අගෝස්තු සිට
+    37: 0,  // 2025 අගෝස්තු සිට
+    41: 0,  // 2025 අගෝස්තු සිට
+    42: 0,  // 2025 අගෝස්තු සිට
+    43: 0,  // 2025 අගෝස්තු සිට
+    46: 0,  // 2025 අගෝස්තු සිට
+    47: 0,  // 2025 අගෝස්තු සිට
+    48: 5,  // 2025 ජනවාරි සිට
+    49: 0,  // 2025 අගෝස්තු සිට
+    53: 0,  // 2025 අගෝස්තු සිට
+    54: 0,  // 2025 අගෝස්තු සිට
+    63: 5,  // 2026 ජනවාරි සිට
+    67: 5,  // 2026 ජනවාරි සිට
+    70: 5,  // 2026 ජනවාරි සිට
+    75: 5,  // 2026 ජනවාරි සිට
+    76: 5,  // 2026 ජනවාරි සිට
+    81: 5,  // 2026 ජනවාරි සිට
+    83: 4,  // 2025 දෙසැම්බර් සිට
+    85: 5,  // 2026 ජනවාරි සිට
+    92: 5,  // 2026 ජනවාරි සිට
+    95: 5,  // 2026 ජනවාරි සිට
+    97: 5,  // 2026 ජනවාරි සිට
+    100: 5, // 2026 ජනවාරි සිට
+    101: 5, // 2026 ජනවාරි සිට
+    115: 5, // 2026 ජනවාරි සිට
+    119: 5, // 2026 ජනවාරි සිට
+    122: 5, // 2026 ජනවාරි සිට
+    123: 5, // 2026 ජනවාරි සිට
+    126: 10,// 2026 ජූනි සිට
+    127: 10,// 2026 ජූනි සිට
+    131: 10,// 2026 ජූනි සිට
+    135: 11,// 2026 ජූලි සිට
+    138: 0, // 2025 අගෝස්තු සිට
+    139: 0, // 2025 අගෝස්තු සිට
+    144: 0, // 2025 අගෝස්තු සිට
+    147: 5, // 2026 ජනවාරි සිට
+    149: 5, // 2026 ජනවාරි සිට
+    151: 5, // 2026 ජනවාරි සිට
+    153: 5, // 2026 ජනවාරි සිට
+    155: 5, // 2026 ජනවාරි සිට
+    158: 10,// 2026 ජූනි සිට
+    159: 7  // 2026 මාර්තු සිට
+  },
+
+  // 2026 අගෝස්තු සිට 2027 ජූලි
+  '2026': {
+    20: 11, // 2027 ජූලි සිට
+    24: 0,  // 2026 අගෝස්තු සිට
+    33: 0,  // 2026 අගෝස්තු සිට
+    35: 5,  // 2027 ජනවාරි සිට
+    36: 5,  // 2027 ජනවාරි සිට
+    40: 0,  // 2026 අගෝස්තු සිට
+    56: 5,  // 2027 ජනවාරි සිට
+    57: 5,  // 2026 ජනවාරි සිට
+    66: 5,  // 2027 ජනවාරි සිට
+    68: 0,  // 2026 අගෝස්තු සිට
+    80: 5,  // 2027 ජනවාරි සිට
+    84: 5,  // 2027 ජනවාරි සිට
+    87: 5,  // 2027 ජනවාරි සිට
+    93: 5,  // 2027 ජනවාරි සිට
+    99: 5,  // 2027 ජනවාරි සිට
+    111: 5, // 2027 ජනවාරි සිට
+    117: 5, // 2027 ජනවාරි සිට
+    129: 10,// 2027 ජූනි සිට
+    133: 0, // 2026 අගෝස්තු සිට
+    146: 5, // 2027 ජනවාරි සිට
+    148: 5, // 2027 ජනවාරි සිට
+    152: 5, // 2027 ජනවාරි සිට
+    156: 9, // 2027 මැයි සිට
+    157: 10,// 2027 ජූනි සිට
+    171: 9, // 2027 මැයි සිට
+    172: 9, // 2027 මැයි සිට
+    173: 10,// 2027 ජූනි සිට
+    174: 11,// 2027 ජූලි සිට
+    175: 10,// 2027 ජූනි සිට
+    176: 11,// 2027 ජූලි සිට
+    179: 6  // 2027 පෙබරවාරි සිට
+  }
+};
+
+function applyArrearsToRecords(records, arrearsMap) {
+  Object.keys(arrearsMap).forEach((year) => {
+    if (!records[year]) {
+      records[year] = {};
+    }
+    for (let m = 1; m <= MAX_MEMBERS; m++) {
+      if (!records[year][m]) {
+        records[year][m] = Array(12).fill('Paid');
+      }
+    }
+    const yearArrears = arrearsMap[year];
+    Object.keys(yearArrears).forEach((memberId) => {
+      const startIdx = yearArrears[memberId];
+      for (let i = startIdx; i < 12; i++) {
+        if (records[year][memberId][i] !== 'Not') {
+          records[year][memberId][i] = 'Due';
+        }
+      }
+    });
+  });
+  return records;
+}
+
+applyArrearsToRecords(paymentRecords, arrearsFromMonth);
+
 let currentSearchedId = null;
 let currentSelectedYear = '2026';
 
@@ -1942,8 +2114,8 @@ function searchMember() {
   const id = parseInt(idInput);
   const resultDiv = document.getElementById('result');
 
-  if (isNaN(id) || id < 1 || id > 176) {
-    resultDiv.innerHTML = '<div class="error-box">❌ සාමාජිකයා හමු නොවීය. කරුණාකර නිවැරදි අංකයක් (1–176) ඇතුලත් කරන්න.</div>';
+  if (isNaN(id) || id < 1 || id > MAX_MEMBERS) {
+    resultDiv.innerHTML = '<div class="error-box">❌ සාමාජිකයා හමු නොවීය. කරුණාකර නිවැරදි අංකයක් (1–' + MAX_MEMBERS + ') ඇතුලත් කරන්න.</div>';
     currentSearchedId = null;
     removeTabs();
     return;
@@ -1959,9 +2131,10 @@ function createYearTabs() {
   if (!tabsWrapper) {
     tabsWrapper = document.createElement('div');
     tabsWrapper.id = 'dynamicYearTabs';
-    tabsWrapper.style.cssText = 'margin:20px 0 15px 0;background:var(--gray-1);padding:5px;border-radius:var(--radius-sm);border:1px solid var(--gray-2);display:grid;grid-template-columns:repeat(3,1fr);gap:5px;';
+    tabsWrapper.style.cssText = 'margin:20px 0 15px 0;background:var(--gray-1);padding:5px;border-radius:var(--radius-sm);border:1px solid var(--gray-2);display:grid;grid-template-columns:repeat(4,1fr);gap:5px;';
 
     const years = [
+      { code: '2023', label: '2023/24' },
       { code: '2024', label: '2024/25' },
       { code: '2025', label: '2025/26' },
       { code: '2026', label: '2026/27' }
@@ -2020,7 +2193,7 @@ function renderPaymentTable() {
   const dueCount = yearData.filter(p => p === 'Due').length;
   const notCount = yearData.filter(p => p === 'Not').length;
 
-  const yearLabels = { '2024': '2024/2025', '2025': '2025/2026', '2026': '2026/2027' };
+  const yearLabels = { '2023': '2023/2024', '2024': '2024/2025', '2025': '2025/2026', '2026': '2026/2027' };
   const yearDisplay = yearLabels[currentSelectedYear];
 
   let rows = '';
