@@ -934,8 +934,14 @@ html[lang="en"] .lb-title{
 }
 .modal-body ul li strong{color:var(--navy);display:block;font-size:15px;margin-bottom:6px;}
 .modal-footer{padding:18px 28px;border-top:1px solid var(--gray-2);display:flex;justify-content:flex-end;flex-shrink:0;}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease;}
-.reveal.active{opacity:1;transform:translateY(0);}
+.reveal{opacity:0;transform:translate3d(0,20px,0);transition:opacity 0.55s cubic-bezier(0.22,1,0.36,1),transform 0.55s cubic-bezier(0.22,1,0.36,1);}
+.reveal:not(.active){will-change:opacity,transform;}
+.reveal.active{opacity:1;transform:translate3d(0,0,0);}
+.reveal-stagger{transition-delay:var(--reveal-delay,0ms);}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  .reveal,.reveal.active{opacity:1 !important;transform:none !important;transition:none !important;will-change:auto !important;}
+}
 footer{
   background:var(--navy-dark);color:rgba(255,255,255,0.7);
   text-align:center;padding:32px 20px;font-size:14px;
@@ -1206,9 +1212,9 @@ html[lang="en"] .modal-header h2{
     <div class="portal-box">
       <div class="portal-box-title" data-i18n="portalSearchTitle">🔍 ගෙවීම් සොයා ගැනීම</div>
       <div class="portal-box-sub" data-i18n="portalSearchSub">ඔබගේ සාමාජික අංකය ඇතුලත් කර ගෙවීම් තත්ත්වය බලන්න</div>
-      <div class="portal-label" data-i18n="portalSearchLabel">සාමාජික අංකය (1 - 179)</div>
+      <div class="portal-label" data-i18n="portalSearchLabel">සාමාජික අංකය (1 - 182)</div>
       <div class="portal-input-wrap">
-        <input id="memberSearchId" type="number" placeholder="උදා: 1, 18, 50 …" data-i18n-placeholder="portalSearchPlaceholder" min="1" max="179">
+        <input id="memberSearchId" type="number" placeholder="උදා: 1, 18, 50 …" data-i18n-placeholder="portalSearchPlaceholder" min="1" max="182">
         <button class="btn btn-navy" onclick="searchMember()" data-i18n="portalSearchBtn">🔍 සොයන්න</button>
         <button class="btn btn-ghost btn-sm" onclick="resetSearch()" aria-label="Reset search">✕</button>
       </div>
@@ -1699,7 +1705,7 @@ let isSubmittingReceipt = false;
 const receiptMessages = {
   si: {
     emptyFields: 'කරුණාකර සාමාජිකයාගේ නම, සාමාජික අංකය සහ දුරකථන අංකය ඇතුළත් කරන්න.',
-    invalidMemberId: 'කරුණාකර වලංගු සාමාජික අංකයක් (1–' + 179 + ') ඇතුළත් කරන්න.',
+    invalidMemberId: 'කරුණාකර වලංගු සාමාජික අංකයක් (1–' + 182 + ') ඇතුළත් කරන්න.',
     missingFile: 'කරුණාකර රිසිට් පතක් තෝරන්න.',
     invalidFileType: 'කරුණාකර වලංගු ඡායාරූපයක් හෝ PDF ගොනුවක් තෝරන්න.',
     fileReadError: 'ගොනුව කියවීමේ දෝෂයක්! කරුණාකර නැවත උත්සාහ කරන්න.',
@@ -1711,7 +1717,7 @@ const receiptMessages = {
   },
   en: {
     emptyFields: 'Please enter the member name, member ID, and phone number.',
-    invalidMemberId: 'Please enter a valid Member ID (1–' + 179 + ').',
+    invalidMemberId: 'Please enter a valid Member ID (1–' + 182 + ').',
     missingFile: 'Please select a receipt file.',
     invalidFileType: 'Please select a valid image or PDF file.',
     fileReadError: 'Could not read the selected file. Please try again.',
@@ -2034,13 +2040,197 @@ function closeInfoModal() {
 // MEMBERS DATA
 const months = ['අගෝස්තු','සැප්තැම්බර්','ඔක්තෝබර්','නොවැම්බර්','දෙසැම්බර්','ජනවාරි','පෙබරවාරි','මාර්තු','අප්‍රේල්','මැයි','ජූනි','ජූලි'];
 
-const MAX_MEMBERS = 179;
+const MAX_MEMBERS = 182;
 const members = [];
 for (let i = 1; i <= MAX_MEMBERS; i++) {
   members.push({ id: i, name: 'සාමාජිකයා #' + i });
 }
 
 const paymentRecords = {
+  '2023': {
+    1: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    2: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    3: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    4: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    5: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    6: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    7: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    8: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    9: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    10: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    11: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    12: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    13: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    14: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    15: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    16: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    17: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    18: ['Paid','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    19: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    20: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    21: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    22: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    23: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    24: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    25: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    26: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    27: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    28: ['Paid','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    29: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    30: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    31: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    32: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    33: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    34: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    35: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    36: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    37: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    38: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    39: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    40: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    41: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    42: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    43: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    44: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    45: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    46: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    47: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    48: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    49: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    50: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    51: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    52: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    53: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    54: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    55: ['Paid','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    56: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    57: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    58: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    59: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    60: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    61: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    62: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    63: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    64: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    65: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    66: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    67: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    68: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    69: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    70: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    71: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due'],
+    72: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    73: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    74: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    75: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    76: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    77: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    78: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    79: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    80: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    81: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    82: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    83: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    84: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    85: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    86: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    87: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    88: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    89: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    90: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    91: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    92: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    93: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    94: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    95: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    96: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    97: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    98: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    99: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    100: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    101: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    102: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    103: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    104: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    105: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    106: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    107: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    108: ['Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due'],
+    109: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due'],
+    110: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    111: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    112: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    113: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    114: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    115: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    116: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    117: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    118: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    119: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    120: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    121: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    122: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    123: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    124: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due'],
+    125: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due'],
+    126: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    127: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    128: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    129: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    130: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    131: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    132: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    133: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    134: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    135: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    136: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    137: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    138: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    139: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    140: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    141: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    142: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    143: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    144: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    145: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    146: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    147: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    148: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    149: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    150: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    151: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    152: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    153: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    154: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    155: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    156: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    157: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    158: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    159: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    160: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    161: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    162: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    163: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    164: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    165: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    166: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    167: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    168: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    169: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    170: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    171: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    172: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    173: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    174: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    175: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    176: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    177: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
+    178: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
+    179: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
+    180: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
+    181: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
+    182: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not']
+  },
   '2024': {
     1: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     2: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
@@ -2061,7 +2251,7 @@ const paymentRecords = {
     17: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     18: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     19: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    20: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    20: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     21: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     22: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     23: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
@@ -2093,13 +2283,13 @@ const paymentRecords = {
     49: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     50: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     51: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    52: ['Due','Due','Due','Due','Due','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    52: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     53: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     54: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     55: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    56: ['Due','Due','Due','Due','Due','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    57: ['Due','Due','Due','Due','Due','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    58: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    56: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    57: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    58: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due'],
     59: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     60: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     61: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
@@ -2116,11 +2306,11 @@ const paymentRecords = {
     72: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     73: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     74: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
-    75: ['Due','Due','Due','Due','Due','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    76: ['Due','Due','Due','Due','Due','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    77: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    75: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    76: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    77: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     78: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    79: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    79: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     80: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     81: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     82: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
@@ -2137,18 +2327,18 @@ const paymentRecords = {
     93: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     94: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     95: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    96: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    96: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     97: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    98: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    98: ['Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due','Due'],
     99: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     100: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     101: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    102: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    102: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     103: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     104: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     105: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     106: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
-    107: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    107: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     108: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     109: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     110: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
@@ -2164,7 +2354,7 @@ const paymentRecords = {
     120: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     121: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     122: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    123: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    123: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due'],
     124: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     125: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     126: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
@@ -2172,7 +2362,7 @@ const paymentRecords = {
     128: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due'],
     129: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     130: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due'],
-    131: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due'],
+    131: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     132: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due'],
     133: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     134: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
@@ -2182,9 +2372,9 @@ const paymentRecords = {
     138: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     139: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     140: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    141: ['Due','Due','Due','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due'],
-    142: ['Due','Due','Due','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due'],
-    143: ['Due','Due','Due','Paid','Due','Due','Due','Due','Due','Due','Due','Due'],
+    141: ['Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    142: ['Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due'],
+    143: ['Paid','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     144: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     145: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     146: ['Not','Not','Not','Not','Not','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
@@ -2217,65 +2407,71 @@ const paymentRecords = {
     173: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
     174: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
     175: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
-    176: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not']
+    176: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
+    177: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
+    178: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
+    179: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
+    180: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
+    181: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
+    182: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not']
   },
   '2025': {
     1: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     2: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     3: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     4: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    5: ['Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    5: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     6: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     7: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    8: ['Not','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    8: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     9: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     10: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     11: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     12: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     13: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    14: ['Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due'],
+    14: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     15: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     16: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     17: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     18: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     19: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    20: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    20: ['Paid','Paid','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     21: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     22: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     23: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    24: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    24: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     25: ['Paid','Paid','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     26: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     27: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     28: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     29: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    30: ['Paid','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    31: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    32: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    30: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    31: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    32: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     33: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     34: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     35: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     36: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    37: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    37: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     38: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     39: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     40: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    41: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    42: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    43: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    41: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    42: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    43: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     44: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     45: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    46: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    47: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    46: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    47: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     48: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    49: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    49: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     50: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     51: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     52: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    53: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    54: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    53: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    54: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     55: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    56: ['Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due'],
+    56: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     57: ['Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due'],
     58: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     59: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
@@ -2287,24 +2483,24 @@ const paymentRecords = {
     65: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     66: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     67: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
-    68: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due'],
+    68: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     69: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     70: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     71: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     72: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     73: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     74: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    75: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
-    76: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
-    77: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    75: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    76: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    77: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     78: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    79: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    80: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    79: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due'],
+    80: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     81: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     82: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    83: ['Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due'],
+    83: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     84: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    85: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    85: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     86: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     87: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     88: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
@@ -2312,10 +2508,10 @@ const paymentRecords = {
     90: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     91: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     92: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
-    93: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
-    94: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    93: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    94: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     95: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
-    96: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    96: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due'],
     97: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     98: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     99: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
@@ -2326,11 +2522,11 @@ const paymentRecords = {
     104: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     105: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     106: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    107: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    107: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due'],
     108: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     109: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     110: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    111: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    111: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     112: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     113: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     114: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
@@ -2348,12 +2544,12 @@ const paymentRecords = {
     126: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due'],
     127: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due'],
     128: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    129: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due'],
+    129: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     130: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    131: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    131: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due'],
     132: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    133: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due'],
-    134: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due'],
+    133: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    134: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     135: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     136: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     137: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
@@ -2365,75 +2561,81 @@ const paymentRecords = {
     143: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     144: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     145: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    146: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    146: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     147: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
-    148: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    148: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     149: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     150: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     151: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
-    152: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    152: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     153: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     154: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     155: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
-    156: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due'],
-    157: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due'],
+    156: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    157: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     158: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due'],
-    159: ['Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    159: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due'],
     160: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     161: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     162: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    163: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    163: ['Not','Not','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     164: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    165: ['Due','Due','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    166: ['Due','Due','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    167: ['Due','Due','Due','Due','Due','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    168: ['Due','Due','Due','Due','Due','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    169: ['Due','Due','Due','Due','Due','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    170: ['Due','Due','Due','Due','Due','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    171: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    172: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    173: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    174: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    175: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
-    176: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid']
+    165: ['Not','Not','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    166: ['Not','Not','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    167: ['Not','Not','Not','Not','Not','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    168: ['Not','Not','Not','Not','Not','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    169: ['Not','Not','Not','Not','Not','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    170: ['Not','Not','Not','Not','Not','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    171: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Paid','Paid','Paid'],
+    172: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Paid','Paid','Paid'],
+    173: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Paid','Paid'],
+    174: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Paid'],
+    175: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Paid','Paid'],
+    176: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Paid'],
+    177: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
+    178: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
+    179: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Paid'],
+    180: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
+    181: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
+    182: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not']
   },
   '2026': {
-    1: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    1: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     2: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    3: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    4: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    3: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    4: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     5: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    6: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    7: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    6: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    7: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     8: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
     9: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     10: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    11: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    11: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     12: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     13: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    14: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    14: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     15: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     16: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    17: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    18: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    17: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    18: ['Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not','Not'],
     19: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     20: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     21: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    22: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    22: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     23: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     24: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     25: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    26: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    27: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    26: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    27: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     28: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     29: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     30: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     31: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     32: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     33: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    34: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    35: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    36: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    34: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    35: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    36: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     37: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     38: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     39: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
@@ -2442,16 +2644,16 @@ const paymentRecords = {
     42: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     43: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     44: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    45: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    45: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     46: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     47: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     48: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     49: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     50: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     51: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    52: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    52: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     53: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    54: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    54: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     55: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     56: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     57: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
@@ -2459,7 +2661,7 @@ const paymentRecords = {
     59: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     60: ['Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due'],
     61: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    62: ['Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due'],
+    62: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     63: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     64: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     65: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
@@ -2477,45 +2679,45 @@ const paymentRecords = {
     77: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     78: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     79: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    80: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    80: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     81: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     82: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     83: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    84: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    84: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     85: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     86: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     87: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
-    88: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    88: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     89: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     90: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     91: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     92: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    93: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    93: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     94: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     95: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    96: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    96: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     97: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     98: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     99: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     100: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    101: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    101: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     102: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    103: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    103: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     104: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    105: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    105: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     106: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     107: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     108: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     109: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     110: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    111: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    111: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     112: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     113: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     114: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     115: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     116: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     117: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
-    118: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    118: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     119: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     120: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     121: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
@@ -2526,35 +2728,35 @@ const paymentRecords = {
     126: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     127: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     128: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    129: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    129: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due'],
     130: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     131: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     132: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     133: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    134: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    134: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     135: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     136: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     137: ['Paid','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     138: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     139: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    140: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    140: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
     141: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     142: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     143: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     144: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     145: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    146: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    146: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     147: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    148: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    148: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     149: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     150: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     151: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    152: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    152: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     153: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     154: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     155: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    156: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    157: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
+    156: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due'],
+    157: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due'],
     158: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     159: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     160: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
@@ -2566,154 +2768,326 @@ const paymentRecords = {
     166: ['Paid','Paid','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
     167: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
     168: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
-    169: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
+    169: ['Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due','Due'],
     170: ['Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due','Due','Due'],
-    171: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    172: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    173: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    174: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    175: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due'],
-    176: ['Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due','Due']
+    171: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due'],
+    172: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due'],
+    173: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due'],
+    174: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due'],
+    175: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due'],
+    176: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due'],
+    177: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    178: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid'],
+    179: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due','Due'],
+    180: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due'],
+    181: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due'],
+    182: ['Paid','Paid','Paid','Paid','Paid','Paid','Paid','Paid','Due','Due','Due','Due']
   }
 };
 
-// හිඟ කාලපරිච්ඡේදය (... සිට) දත්ත: memberId -> startMonthIndex (0 = අගෝස්තු ... 11 = ජූලි)
 const arrearsFromMonth = {
   // 2023 අගෝස්තු සිට 2024 ජූලි
   '2023': {
-    18: 1,   // 2023 සැප්තැම්බර් සිට
-    28: 1,   // 2023 සැප්තැම්බර් සිට
-    51: 7,   // 2024 මාර්තු සිට
-    55: 1,   // 2023 සැප්තැම්බර් සිට
-    71: 7,   // 2024 මාර්තු සිට
-    98: 11,  // 2024 ජූලි සිට
-    108: 6,  // 2024 පෙබරවාරි සිට
-    109: 9,  // 2024 මැයි සිට
+    18: 1, // 2023 සැප්තැම්බර් සිට
+    28: 1, // 2023 සැප්තැම්බර් සිට
+    55: 1, // 2023 සැප්තැම්බර් සිට
+    71: 7, // 2024 මාර්තු සිට
+    108: 6, // 2024 පෙබරවාරි සිට
+    109: 9, // 2024 මැයි සිට
     124: 11, // 2024 ජූලි සිට
-    125: 11  // 2024 ජූලි සිට
+    125: 11 // 2024 ජූලි සිට
   },
-
   // 2024 අගෝස්තු සිට 2025 ජූලි
   '2024': {
-    12: 0,  // 2024 අගෝස්තු සිට
-    38: 0,  // 2024 අගෝස්තු සිට
-    58: 5,  // 2025 ජනවාරි සිට
-    59: 5,  // 2025 ජනවාරි සිට
-    61: 5,  // 2025 ජනවාරි සිට
-    64: 0,  // 2024 අගෝස්තු සිට
-    69: 5,  // 2025 ජනවාරි සිට
-    72: 5,  // 2025 ජනවාරි සිට
-    73: 5,  // 2025 ජනවාරි සිට
-    74: 5,  // 2025 ජනවාරි සිට
-    79: 5,  // 2025 ජනවාරි සිට
-    89: 5,  // 2025 ජනවාරි සිට
-    90: 5,  // 2025 ජනවාරි සිට
-    94: 5,  // 2025 ජනවාරි සිට
+    12: 0, // 2024 අගෝස්තු සිට
+    18: 0, // 2024 අගෝස්තු සිට
+    28: 0, // 2024 අගෝස්තු සිට
+    38: 0, // 2024 අගෝස්තු සිට
+    48: 5, // 2025 ජනවාරි සිට
+    51: 0, // 2024 අගෝස්තු සිට
+    55: 0, // 2024 අගෝස්තු සිට
+    58: 11, // 2025 ජූලි සිට
+    59: 5, // 2025 ජනවාරි සිට
+    61: 5, // 2025 ජනවාරි සිට
+    64: 0, // 2024 අගෝස්තු සිට
+    69: 5, // 2025 ජනවාරි සිට
+    71: 0, // 2024 අගෝස්තු සිට
+    72: 5, // 2025 ජනවාරි සිට
+    73: 5, // 2025 ජනවාරි සිට
+    74: 5, // 2025 ජනවාරි සිට
+    89: 5, // 2025 ජනවාරි සිට
+    90: 5, // 2025 ජනවාරි සිට
+    94: 5, // 2025 ජනවාරි සිට
+    98: 4, // 2024 දෙසැම්බර් සිට
     102: 5, // 2025 ජනවාරි සිට
     104: 5, // 2025 ජනවාරි සිට
     106: 5, // 2025 ජනවාරි සිට
-    107: 5, // 2025 ජනවාරි සිට
+    108: 0, // 2024 අගෝස්තු සිට
+    109: 0, // 2024 අගෝස්තු සිට
     110: 5, // 2025 ජනවාරි සිට
     113: 5, // 2025 ජනවාරි සිට
     114: 5, // 2025 ජනවාරි සිට
     116: 5, // 2025 ජනවාරි සිට
-    128: 10,// 2025 ජූනි සිට
-    130: 10,// 2025 ජූනි සිට
-    132: 11,// 2025 ජූලි සිට
-    135: 11,// 2025 ජූලි සිට
-    136: 11,// 2025 ජූලි සිට
-    141: 6, // 2025 පෙබරවාරි සිට
-    142: 9, // 2025 මැයි සිට
-    143: 4, // 2024 දෙසැම්බර් සිට
-    154: 9  // 2025 මැයි සිට
+    123: 10, // 2025 ජූනි සිට
+    124: 0, // 2024 අගෝස්තු සිට
+    125: 0, // 2024 අගෝස්තු සිට
+    128: 10, // 2025 ජූනි සිට
+    130: 10, // 2025 ජූනි සිට
+    132: 11, // 2025 ජූලි සිට
+    135: 11, // 2025 ජූලි සිට
+    136: 11, // 2025 ජූලි සිට
+    141: 3, // 2024 නොවැම්බර් සිට
+    142: 6, // 2025 පෙබරවාරි සිට
+    143: 1, // 2024 සැප්තැම්බර් සිට
+    154: 9 // 2025 මැයි සිට
   },
-
   // 2025 අගෝස්තු සිට 2026 ජූලි
   '2025': {
-    5: 5,   // 2026 ජනවාරි සිට
-    14: 6,  // 2026 පෙබරවාරි සිට
-    16: 0,  // 2025 අගෝස්තු සිට
-    21: 0,  // 2025 අගෝස්තු සිට
-    25: 2,  // 2025 ඔක්තෝබර් සිට
-    30: 1,  // 2025 සැප්තැම්බර් සිට
-    31: 0,  // 2025 අගෝස්තු සිට
-    32: 0,  // 2025 අගෝස්තු සිට
-    37: 0,  // 2025 අගෝස්තු සිට
-    41: 0,  // 2025 අගෝස්තු සිට
-    42: 0,  // 2025 අගෝස්තු සිට
-    43: 0,  // 2025 අගෝස්තු සිට
-    46: 0,  // 2025 අගෝස්තු සිට
-    47: 0,  // 2025 අගෝස්තු සිට
-    48: 5,  // 2025 ජනවාරි සිට
-    49: 0,  // 2025 අගෝස්තු සිට
-    53: 0,  // 2025 අගෝස්තු සිට
-    54: 0,  // 2025 අගෝස්තු සිට
-    63: 5,  // 2026 ජනවාරි සිට
-    67: 5,  // 2026 ජනවාරි සිට
-    70: 5,  // 2026 ජනවාරි සිට
-    75: 5,  // 2026 ජනවාරි සිට
-    76: 5,  // 2026 ජනවාරි සිට
-    81: 5,  // 2026 ජනවාරි සිට
-    83: 4,  // 2025 දෙසැම්බර් සිට
-    85: 5,  // 2026 ජනවාරි සිට
-    92: 5,  // 2026 ජනවාරි සිට
-    95: 5,  // 2026 ජනවාරි සිට
-    97: 5,  // 2026 ජනවාරි සිට
+    5: 5, // 2026 ජනවාරි සිට
+    8: 0, // 2025 අගෝස්තු සිට
+    12: 0, // 2025 අගෝස්තු සිට
+    16: 0, // 2025 අගෝස්තු සිට
+    18: 0, // 2025 අගෝස්තු සිට
+    20: 2, // 2025 ඔක්තෝබර් සිට
+    21: 0, // 2025 අගෝස්තු සිට
+    25: 2, // 2025 ඔක්තෝබර් සිට
+    28: 0, // 2025 අගෝස්තු සිට
+    38: 0, // 2025 අගෝස්තු සිට
+    48: 0, // 2025 අගෝස්තු සිට
+    51: 0, // 2025 අගෝස්තු සිට
+    55: 0, // 2025 අගෝස්තු සිට
+    57: 6, // 2026 පෙබරවාරි සිට
+    58: 0, // 2025 අගෝස්තු සිට
+    59: 0, // 2025 අගෝස්තු සිට
+    61: 0, // 2025 අගෝස්තු සිට
+    63: 5, // 2026 ජනවාරි සිට
+    64: 0, // 2025 අගෝස්තු සිට
+    67: 5, // 2026 ජනවාරි සිට
+    69: 0, // 2025 අගෝස්තු සිට
+    70: 5, // 2026 ජනවාරි සිට
+    71: 0, // 2025 අගෝස්තු සිට
+    72: 0, // 2025 අගෝස්තු සිට
+    73: 0, // 2025 අගෝස්තු සිට
+    74: 0, // 2025 අගෝස්තු සිට
+    75: 0, // 2025 අගෝස්තු සිට
+    76: 0, // 2025 අගෝස්තු සිට
+    77: 5, // 2026 ජනවාරි සිට
+    79: 10, // 2026 ජූනි සිට
+    81: 5, // 2026 ජනවාරි සිට
+    83: 5, // 2026 ජනවාරි සිට
+    85: 5, // 2026 ජනවාරි සිට
+    89: 0, // 2025 අගෝස්තු සිට
+    90: 0, // 2025 අගෝස්තු සිට
+    92: 5, // 2026 ජනවාරි සිට
+    94: 0, // 2025 අගෝස්තු සිට
+    95: 5, // 2026 ජනවාරි සිට
+    96: 10, // 2026 ජූනි සිට
+    97: 5, // 2026 ජනවාරි සිට
+    98: 0, // 2025 අගෝස්තු සිට
     100: 5, // 2026 ජනවාරි සිට
     101: 5, // 2026 ජනවාරි සිට
+    102: 0, // 2025 අගෝස්තු සිට
+    104: 0, // 2025 අගෝස්තු සිට
+    106: 0, // 2025 අගෝස්තු සිට
+    107: 10, // 2026 ජූනි සිට
+    108: 0, // 2025 අගෝස්තු සිට
+    109: 0, // 2025 අගෝස්තු සිට
+    110: 0, // 2025 අගෝස්තු සිට
+    113: 0, // 2025 අගෝස්තු සිට
+    114: 0, // 2025 අගෝස්තු සිට
     115: 5, // 2026 ජනවාරි සිට
+    116: 0, // 2025 අගෝස්තු සිට
     119: 5, // 2026 ජනවාරි සිට
+    120: 5, // 2026 ජනවාරි සිට
     122: 5, // 2026 ජනවාරි සිට
-    123: 5, // 2026 ජනවාරි සිට
-    126: 10,// 2026 ජූනි සිට
-    127: 10,// 2026 ජූනි සිට
-    131: 10,// 2026 ජූනි සිට
-    135: 11,// 2026 ජූලි සිට
+    123: 0, // 2025 අගෝස්තු සිට
+    124: 0, // 2025 අගෝස්තු සිට
+    125: 0, // 2025 අගෝස්තු සිට
+    126: 10, // 2026 ජූනි සිට
+    127: 10, // 2026 ජූනි සිට
+    128: 0, // 2025 අගෝස්තු සිට
+    130: 0, // 2025 අගෝස්තු සිට
+    131: 8, // 2026 අප්‍රේල් සිට
+    132: 0, // 2025 අගෝස්තු සිට
+    135: 0, // 2025 අගෝස්තු සිට
+    136: 0, // 2025 අගෝස්තු සිට
     138: 0, // 2025 අගෝස්තු සිට
     139: 0, // 2025 අගෝස්තු සිට
+    141: 0, // 2025 අගෝස්තු සිට
+    142: 0, // 2025 අගෝස්තු සිට
+    143: 0, // 2025 අගෝස්තු සිට
     144: 0, // 2025 අගෝස්තු සිට
     147: 5, // 2026 ජනවාරි සිට
     149: 5, // 2026 ජනවාරි සිට
     151: 5, // 2026 ජනවාරි සිට
     153: 5, // 2026 ජනවාරි සිට
+    154: 0, // 2025 අගෝස්තු සිට
     155: 5, // 2026 ජනවාරි සිට
-    158: 10,// 2026 ජූනි සිට
-    159: 7  // 2026 මාර්තු සිට
+    158: 10, // 2026 ජූනි සිට
+    159: 7 // 2026 මාර්තු සිට
   },
-
   // 2026 අගෝස්තු සිට 2027 ජූලි
   '2026': {
-    20: 11, // 2027 ජූලි සිට
-    24: 0,  // 2026 අගෝස්තු සිට
-    33: 0,  // 2026 අගෝස්තු සිට
-    35: 5,  // 2027 ජනවාරි සිට
-    36: 5,  // 2027 ජනවාරි සිට
-    40: 0,  // 2026 අගෝස්තු සිට
-    56: 5,  // 2027 ජනවාරි සිට
-    57: 5,  // 2026 ජනවාරි සිට
-    66: 5,  // 2027 ජනවාරි සිට
-    68: 0,  // 2026 අගෝස්තු සිට
-    80: 5,  // 2027 ජනවාරි සිට
-    84: 5,  // 2027 ජනවාරි සිට
-    87: 5,  // 2027 ජනවාරි සිට
-    93: 5,  // 2027 ජනවාරි සිට
-    99: 5,  // 2027 ජනවාරි සිට
+    2: 0, // 2026 අගෝස්තු සිට
+    5: 0, // 2026 අගෝස්තු සිට
+    9: 0, // 2026 අගෝස්තු සිට
+    10: 0, // 2026 අගෝස්තු සිට
+    12: 0, // 2026 අගෝස්තු සිට
+    13: 0, // 2026 අගෝස්තු සිට
+    14: 5, // 2027 ජනවාරි සිට
+    15: 0, // 2026 අගෝස්තු සිට
+    16: 0, // 2026 අගෝස්තු සිට
+    19: 0, // 2026 අගෝස්තු සිට
+    20: 0, // 2026 අගෝස්තු සිට
+    21: 0, // 2026 අගෝස්තු සිට
+    23: 0, // 2026 අගෝස්තු සිට
+    24: 0, // 2026 අගෝස්තු සිට
+    25: 0, // 2026 අගෝස්තු සිට
+    28: 0, // 2026 අගෝස්තු සිට
+    29: 0, // 2026 අගෝස්තු සිට
+    30: 0, // 2026 අගෝස්තු සිට
+    31: 0, // 2026 අගෝස්තු සිට
+    32: 0, // 2026 අගෝස්තු සිට
+    33: 0, // 2026 අගෝස්තු සිට
+    35: 5, // 2027 ජනවාරි සිට
+    36: 5, // 2027 ජනවාරි සිට
+    37: 0, // 2026 අගෝස්තු සිට
+    38: 0, // 2026 අගෝස්තු සිට
+    39: 0, // 2026 අගෝස්තු සිට
+    40: 0, // 2026 අගෝස්තු සිට
+    41: 0, // 2026 අගෝස්තු සිට
+    42: 0, // 2026 අගෝස්තු සිට
+    43: 0, // 2026 අගෝස්තු සිට
+    44: 0, // 2026 අගෝස්තු සිට
+    46: 0, // 2026 අගෝස්තු සිට
+    47: 0, // 2026 අගෝස්තු සිට
+    48: 0, // 2026 අගෝස්තු සිට
+    49: 0, // 2026 අගෝස්තු සිට
+    50: 0, // 2026 අගෝස්තු සිට
+    51: 0, // 2026 අගෝස්තු සිට
+    52: 0, // 2026 අගෝස්තු සිට
+    53: 0, // 2026 අගෝස්තු සිට
+    55: 0, // 2026 අගෝස්තු සිට
+    56: 0, // 2026 අගෝස්තු සිට
+    57: 0, // 2026 අගෝස්තු සිට
+    58: 0, // 2026 අගෝස්තු සිට
+    59: 0, // 2026 අගෝස්තු සිට
+    60: 6, // 2027 පෙබරවාරි සිට
+    61: 0, // 2026 අගෝස්තු සිට
+    62: 5, // 2027 ජනවාරි සිට
+    63: 0, // 2026 අගෝස්තු සිට
+    64: 0, // 2026 අගෝස්තු සිට
+    65: 5, // 2027 ජනවාරි සිට
+    66: 5, // 2027 ජනවාරි සිට
+    67: 0, // 2026 අගෝස්තු සිට
+    68: 0, // 2026 අගෝස්තු සිට
+    69: 0, // 2026 අගෝස්තු සිට
+    70: 0, // 2026 අගෝස්තු සිට
+    71: 0, // 2026 අගෝස්තු සිට
+    72: 0, // 2026 අගෝස්තු සිට
+    73: 0, // 2026 අගෝස්තු සිට
+    74: 0, // 2026 අගෝස්තු සිට
+    75: 0, // 2026 අගෝස්තු සිට
+    76: 0, // 2026 අගෝස්තු සිට
+    77: 0, // 2026 අගෝස්තු සිට
+    78: 5, // 2027 ජනවාරි සිට
+    79: 0, // 2026 අගෝස්තු සිට
+    80: 5, // 2027 ජනවාරි සිට
+    81: 0, // 2026 අගෝස්තු සිට
+    82: 5, // 2027 ජනවාරි සිට
+    83: 0, // 2026 අගෝස්තු සිට
+    85: 0, // 2026 අගෝස්තු සිට
+    86: 5, // 2027 ජනවාරි සිට
+    87: 5, // 2027 ජනවාරි සිට
+    89: 0, // 2026 අගෝස්තු සිට
+    90: 0, // 2026 අගෝස්තු සිට
+    91: 5, // 2027 ජනවාරි සිට
+    92: 0, // 2026 අගෝස්තු සිට
+    93: 5, // 2027 ජනවාරි සිට
+    94: 0, // 2026 අගෝස්තු සිට
+    95: 0, // 2026 අගෝස්තු සිට
+    96: 0, // 2026 අගෝස්තු සිට
+    97: 0, // 2026 අගෝස්තු සිට
+    98: 0, // 2026 අගෝස්තු සිට
+    99: 5, // 2027 ජනවාරි සිට
+    100: 0, // 2026 අගෝස්තු සිට
+    101: 0, // 2026 අගෝස්තු සිට
+    102: 0, // 2026 අගෝස්තු සිට
+    103: 5, // 2027 ජනවාරි සිට
+    104: 0, // 2026 අගෝස්තු සිට
+    105: 5, // 2027 ජනවාරි සිට
+    106: 0, // 2026 අගෝස්තු සිට
+    107: 0, // 2026 අගෝස්තු සිට
+    108: 0, // 2026 අගෝස්තු සිට
+    109: 0, // 2026 අගෝස්තු සිට
+    110: 0, // 2026 අගෝස්තු සිට
     111: 5, // 2027 ජනවාරි සිට
+    112: 5, // 2027 ජනවාරි සිට
+    113: 0, // 2026 අගෝස්තු සිට
+    114: 0, // 2026 අගෝස්තු සිට
+    115: 0, // 2026 අගෝස්තු සිට
+    116: 0, // 2026 අගෝස්තු සිට
     117: 5, // 2027 ජනවාරි සිට
-    129: 10,// 2027 ජූනි සිට
+    119: 0, // 2026 අගෝස්තු සිට
+    120: 0, // 2026 අගෝස්තු සිට
+    121: 5, // 2027 ජනවාරි සිට
+    122: 0, // 2026 අගෝස්තු සිට
+    123: 0, // 2026 අගෝස්තු සිට
+    124: 0, // 2026 අගෝස්තු සිට
+    125: 0, // 2026 අගෝස්තු සිට
+    126: 0, // 2026 අගෝස්තු සිට
+    127: 0, // 2026 අගෝස්තු සිට
+    128: 0, // 2026 අගෝස්තු සිට
+    129: 10, // 2027 ජූනි සිට
+    130: 0, // 2026 අගෝස්තු සිට
+    131: 0, // 2026 අගෝස්තු සිට
+    132: 0, // 2026 අගෝස්තු සිට
     133: 0, // 2026 අගෝස්තු සිට
+    135: 0, // 2026 අගෝස්තු සිට
+    136: 0, // 2026 අගෝස්තු සිට
+    137: 1, // 2026 සැප්තැම්බර් සිට
+    138: 0, // 2026 අගෝස්තු සිට
+    139: 0, // 2026 අගෝස්තු සිට
+    141: 0, // 2026 අගෝස්තු සිට
+    142: 0, // 2026 අගෝස්තු සිට
+    143: 0, // 2026 අගෝස්තු සිට
+    144: 0, // 2026 අගෝස්තු සිට
+    145: 0, // 2026 අගෝස්තු සිට
     146: 5, // 2027 ජනවාරි සිට
+    147: 0, // 2026 අගෝස්තු සිට
     148: 5, // 2027 ජනවාරි සිට
+    149: 0, // 2026 අගෝස්තු සිට
+    150: 5, // 2027 ජනවාරි සිට
+    151: 0, // 2026 අගෝස්තු සිට
     152: 5, // 2027 ජනවාරි සිට
+    153: 0, // 2026 අගෝස්තු සිට
+    154: 0, // 2026 අගෝස්තු සිට
+    155: 0, // 2026 අගෝස්තු සිට
     156: 9, // 2027 මැයි සිට
-    157: 10,// 2027 ජූනි සිට
+    157: 10, // 2027 ජූනි සිට
+    158: 0, // 2026 අගෝස්තු සිට
+    159: 0, // 2026 අගෝස්තු සිට
+    160: 0, // 2026 අගෝස්තු සිට
+    161: 0, // 2026 අගෝස්තු සිට
+    162: 0, // 2026 අගෝස්තු සිට
+    163: 2, // 2026 ඔක්තෝබර් සිට
+    164: 0, // 2026 අගෝස්තු සිට
+    165: 2, // 2026 ඔක්තෝබර් සිට
+    166: 2, // 2026 ඔක්තෝබර් සිට
+    167: 5, // 2027 ජනවාරි සිට
+    168: 5, // 2027 ජනවාරි සිට
+    169: 4, // 2026 දෙසැම්බර් සිට
+    170: 5, // 2027 ජනවාරි සිට
     171: 9, // 2027 මැයි සිට
     172: 9, // 2027 මැයි සිට
-    173: 10,// 2027 ජූනි සිට
-    174: 11,// 2027 ජූලි සිට
-    175: 10,// 2027 ජූනි සිට
-    176: 11,// 2027 ජූලි සිට
-    179: 6  // 2027 පෙබරවාරි සිට
+    173: 10, // 2027 ජූනි සිට
+    174: 11, // 2027 ජූලි සිට
+    175: 11, // 2027 ජූලි සිට
+    176: 11, // 2027 ජූලි සිට
+    179: 7, // 2027 මාර්තු සිට
+    180: 11, // 2027 ජූලි සිට
+    181: 10, // 2027 ජූනි සිට
+    182: 8 // 2027 අප්‍රේල් සිට
   }
 };
 
@@ -2741,6 +3115,37 @@ function applyArrearsToRecords(records, arrearsMap) {
 }
 
 applyArrearsToRecords(paymentRecords, arrearsFromMonth);
+
+function applyCarryOverPayments(records) {
+  const orderedYears = ['2023', '2024', '2025', '2026'];
+  for (let m = 1; m <= MAX_MEMBERS; m++) {
+    let totalPaid = 0;
+    orderedYears.forEach((yr) => {
+      const arr = records[yr] && records[yr][m];
+      if (!arr) return;
+      for (let i = 0; i < 12; i++) {
+        if (arr[i] === 'Paid') totalPaid++;
+      }
+    });
+    let remainingPaid = totalPaid;
+    orderedYears.forEach((yr) => {
+      const arr = records[yr] && records[yr][m];
+      if (!arr) return;
+      for (let i = 0; i < 12; i++) {
+        if (arr[i] === 'Not') continue;
+        if (remainingPaid > 0) {
+          arr[i] = 'Paid';
+          remainingPaid--;
+        } else {
+          arr[i] = 'Due';
+        }
+      }
+    });
+  }
+  return records;
+}
+
+applyCarryOverPayments(paymentRecords);
 
 let currentSearchedId = null;
 let currentSelectedYear = '2026';
@@ -2889,12 +3294,50 @@ document.getElementById('memberSearchId').addEventListener('keypress', e => {
 });
 
 
-// SCROLL REVEAL
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
-}, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('active')), 1800);
+// SCROLL REVEAL (GPU-composited, once: true, staggered small card groups)
+(function initSmoothScrollReveal() {
+  const staggerGroups = ['.objectives-grid .obj-card', '.services-grid .service-card', '.docs-grid .doc-card', '.committee-grid .member-card'];
+  staggerGroups.forEach(selector => {
+    document.querySelectorAll(selector).forEach((card, idx) => {
+      card.classList.add('reveal', 'reveal-stagger');
+      card.style.setProperty('--reveal-delay', Math.min(idx % 4, 3) * 55 + 'ms');
+    });
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('active'));
+    return;
+  }
+
+  let pending = [];
+  let rafScheduled = false;
+  const flushReveals = () => {
+    rafScheduled = false;
+    const batch = pending;
+    pending = [];
+    for (let i = 0; i < batch.length; i++) {
+      batch[i].classList.add('active');
+    }
+  };
+
+  const observer = new IntersectionObserver(entries => {
+    for (let i = 0; i < entries.length; i++) {
+      const entry = entries[i];
+      if (entry.isIntersecting) {
+        pending.push(entry.target);
+        observer.unobserve(entry.target);
+      }
+    }
+    if (pending.length && !rafScheduled) {
+      rafScheduled = true;
+      requestAnimationFrame(flushReveals);
+    }
+  }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
+
+  revealEls.forEach(el => observer.observe(el));
+})();
 
 // BILINGUAL LANGUAGE MANAGEMENT SYSTEM (SI / EN)
 let currentLang = 'si';
@@ -2955,7 +3398,7 @@ const enTranslations = {
   portalTitle: '💳 Member <span>Portal</span><span class="sub">Registration, Payment Lookup &amp; Online Receipt Submission</span>',
   portalSearchTitle: '🔍 Payment Lookup',
   portalSearchSub: 'Enter your Member ID to check your monthly payment status',
-  portalSearchLabel: 'Member ID (1 - 179)',
+  portalSearchLabel: 'Member ID (1 - 182)',
   portalSearchPlaceholder: 'e.g. 1, 18, 50 …',
   portalSearchBtn: '🔍 Search',
   portalJoinTitle: '📝 Registration &amp; Payments',
